@@ -341,23 +341,19 @@ class Config(BaseConfig):
     '''
     __initialized = False
 
-    def __init__(self, schema: BaseSchema, parent: 'Config' = None, key_filename: str = None):
-        '''
+    def __init__(self, schema: BaseSchema, parent: 'Config'=None, key_filename:
+        str=None):
+        """
         :param schema: backing schema, stored as *_schema*
         :param parent: parent config instance, only set when this config is a field of another
             config, stored as *_parent*
         :param key_filename: path to key file
-        '''
-        super().__init__(schema, parent, key_filename)
-
+        """
+        super().__init__(schema)
+        self._parent = parent
+        self._key_filename = key_filename
+        self._data = {}
         self.__initialized = True
-
-        for key, field in schema._fields.items():
-            if isinstance(field, BaseSchema):
-                value = Config(field, parent=self)
-                self._data[key] = value
-            else:
-                field.__setdefault__(self)
 
     def __setattr__(self, name: str, value: Any):
         '''
