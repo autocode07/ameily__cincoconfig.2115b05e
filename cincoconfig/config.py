@@ -461,19 +461,6 @@ class Config(BaseConfig):
         with open(filename, 'wb') as file:
             file.write(content)
 
-    def load(self, filename: str, format: str):
-        '''
-        Load the configuration from a file.
-
-        :param filename: source filename
-        :param format: source format
-        '''
-
-        with open(filename, 'rb') as file:
-            content = file.read()
-
-        return self.loads(content, format)
-
     def dumps(self, format: str, **kwargs) -> bytes:
         '''
         Serialize the configuration to a string with the specified format.
@@ -627,7 +614,7 @@ class Config(BaseConfig):
         '''
         Perform validation on the entire config.
         '''
-        self._schema._validate(self)  # type: ignore
+        self._schema._validate(self)
 
 
 class ConfigType(Config):
