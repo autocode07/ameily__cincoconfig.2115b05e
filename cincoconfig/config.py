@@ -251,11 +251,6 @@ class Schema(BaseSchema):
         return func
 
     def _validate(self, config: 'Config') -> None:
-        '''
-        Validate the configuration by running any registered validators against it.
-
-        :param config: config to validate
-        '''
         for field in self._fields.values():
             if isinstance(field, InstanceMethodField):
                 pass
@@ -267,6 +262,11 @@ class Schema(BaseSchema):
 
         for validator in self._validators:
             validator(config)
+        '''
+        Validate the configuration by running any registered validators against it.
+
+        :param config: config to validate
+        '''
 
     def instance_method(self, key: str) -> Callable:
         '''
